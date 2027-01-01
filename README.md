@@ -61,9 +61,6 @@ Exit codes: `0` when the run passes, `1` on failure, so `python src/dq_runner.py
 - Responsive: the table collapses to stacked cards under 720px.
 - Falls back to a bundled sample report when the page is opened directly from disk, where a local `fetch` is blocked, so the layout is always viewable.
 
-| Light mode | Dark mode |
-| --- | --- |
-| ![Portal light mode](docs/portal_light.png) | ![Portal dark mode](docs/portal_dark.png) |
 
 ## Tested behaviour
 
