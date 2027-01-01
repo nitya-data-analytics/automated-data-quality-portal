@@ -1,0 +1,11 @@
+{
+  "dataset_name": "orders_staging",
+  "critical_columns": ["order_id", "customer_id", "order_date", "total_amount", "country"],
+  "primary_key": "order_id",
+  "non_negative_columns": ["quantity", "unit_price", "total_amount"],
+  "max_null_pct": 1.0,
+  "min_rows": 1000,
+  "max_row_drop_pct": 20.0,
+  "warn_row_drop_pct": 10.0,
+  "max_duplicate_keys": 0
+}

@@ -1,0 +1,46 @@
+{
+  "run_id": 1735689600,
+  "run_timestamp": "2026-12-31T21:20:00Z",
+  "dataset_name": "orders_staging",
+  "source_type": "csv",
+  "overall_status": "WARN",
+  "total_checks": 4,
+  "passed_checks": 3,
+  "warned_checks": 1,
+  "failed_checks": 0,
+  "row_count": 28417,
+  "checks": [
+    {
+      "check_name": "row_count_drop",
+      "status": "WARN",
+      "observed_value": 12.4,
+      "threshold_value": 20.0,
+      "details": "28,417 rows vs 32,442 in the previous run (-12.4% change).",
+      "logic": "current_rows = len(df)\ndrop_pct = 100 * (previous_rows - current_rows) / previous_rows\nFAIL if current_rows < min_rows or drop_pct > max_row_drop_pct\nWARN if drop_pct > warn_row_drop_pct"
+    },
+    {
+      "check_name": "null_threshold",
+      "status": "PASS",
+      "observed_value": 0.41,
+      "threshold_value": 1.0,
+      "details": "All 5 critical columns within 1.0% null threshold (worst: 0.41%).",
+      "logic": "for column in critical_columns:\n    null_pct = 100 * df[column].isna().mean()\nFAIL if null_pct > max_null_pct"
+    },
+    {
+      "check_name": "duplicate_primary_key",
+      "status": "PASS",
+      "observed_value": 0,
+      "threshold_value": 0,
+      "details": "No duplicate order_id values across 28,417 rows.",
+      "logic": "duplicate_keys = df[primary_key].duplicated().sum()\nFAIL if duplicate_keys > max_duplicate_keys"
+    },
+    {
+      "check_name": "negative_totals",
+      "status": "PASS",
+      "observed_value": 0,
+      "threshold_value": 0,
+      "details": "All 3 monetary and quantity columns are non-negative.",
+      "logic": "for column in non_negative_columns:\n    negatives = (pd.to_numeric(df[column], errors='coerce') < 0).sum()\nFAIL if total_negatives > 0"
+    }
+  ]
+}
